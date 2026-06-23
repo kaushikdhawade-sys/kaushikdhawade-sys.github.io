@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaushik Prashant Dhawade — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F0E;
+    --paper:#F5F2EA;
+    --paper-dim:#ECE7D9;
+    --green:#3D7A5C;
+    --green-dim:#2C5A43;
+    --brass:#C9A227;
+    --stone:#6B6B63;
+    --white:#FFFFFF;
+    --line: rgba(11,15,14,0.12);
+    --radius: 3px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{background:var(--brass); color:var(--ink);}
+
+  a{color:inherit; text-decoration:none;}
+
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--green);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,242,234,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .nav-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .nav-id span{color:var(--green);}
+  .nav-links{
+    display:flex; gap:28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.03em;
+  }
+  .nav-links a{
+    color:var(--stone);
+    position:relative;
+    padding:4px 0;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{
+    content:'';
+    position:absolute; left:0; bottom:0;
+    width:0%; height:1px; background:var(--green);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--green-dim);
+    letter-spacing:0.06em;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--green);
+    box-shadow:0 0 0 3px rgba(61,122,92,0.18);
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(61,122,92,0.18);}
+    50%{box-shadow:0 0 0 6px rgba(61,122,92,0.05);}
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(40px, 6.4vw, 72px);
+    line-height:1.04;
+    letter-spacing:-0.01em;
+    max-width:780px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--green-dim);
+  }
+  .terminal-line{
+    font-family:'JetBrains Mono', monospace;
+    font-size:clamp(14px,2vw,17px);
+    color:var(--stone);
+    margin-top:22px;
+    max-width:640px;
+  }
+  .terminal-line .prompt{color:var(--brass); font-weight:600;}
+  .caret{
+    display:inline-block; width:8px; height:1.1em;
+    background:var(--green);
+    vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  .hero-sub{
+    margin-top:26px;
+    max-width:620px;
+    font-size:16.5px;
+    color:var(--ink);
+    opacity:0.82;
+  }
+
+  .hero-cta{
+    margin-top:36px;
+    display:flex; gap:14px; flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    font-weight:600;
+    padding:13px 22px;
+    border-radius:var(--radius);
+    border:1px solid var(--ink);
+    transition:all 0.2s ease;
+    letter-spacing:0.01em;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-solid{
+    background:var(--ink); color:var(--paper);
+  }
+  .btn-solid:hover{background:var(--green-dim); border-color:var(--green-dim);}
+  .btn-ghost{
+    background:transparent; color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--ink); background:var(--paper-dim);}
+
+  .meta-row{
+    margin-top:40px;
+    display:flex; gap:24px; flex-wrap:wrap;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--stone);
+  }
+  .meta-row a:hover{color:var(--green-dim);}
+
+  /* ---------- SECTION SCAFFOLDING ---------- */
+  section{
+    padding:76px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:44px;
+  }
+  .sec-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--green-dim);
+    background:rgba(61,122,92,0.08);
+    border:1px solid rgba(61,122,92,0.2);
+    padding:4px 9px;
+    border-radius:var(--radius);
+    white-space:nowrap;
+  }
+  .sec-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(26px,3vw,34px);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:48px;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text p{
+    font-size:16.5px;
+    color:var(--ink);
+    opacity:0.85;
+    margin-bottom:16px;
+  }
+  .stack-list{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:18px;
+  }
+  .pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    border:1px solid var(--line);
+    padding:6px 11px;
+    border-radius:20px;
+    color:var(--ink);
+    background:var(--white);
+  }
+  .edu-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px;
+  }
+  .edu-item{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .edu-item:last-child{border-bottom:none; padding-bottom:0;}
+  .edu-item:first-child{padding-top:0;}
+  .edu-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    gap:10px;
+  }
+  .edu-deg{font-weight:600; font-size:14.5px;}
+  .edu-yr{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--stone);}
+  .edu-school{font-size:13.5px; color:var(--stone); margin-top:3px;}
+  .edu-score{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; color:var(--green-dim);
+    margin-top:5px;
+  }
+
+  /* ---------- EXPERIENCE: commit log ---------- */
+  .log{
+    position:relative;
+    padding-left:28px;
+    border-left:1px solid var(--line);
+  }
+  .commit{
+    position:relative;
+    padding-bottom:40px;
+  }
+  .commit:last-child{padding-bottom:0;}
+  .commit::before{
+    content:'';
+    position:absolute;
+    left:-33px; top:4px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--green);
+  }
+  .commit-hash{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--brass);
+    margin-bottom:6px;
+    display:block;
+  }
+  .commit-msg{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:500;
+    margin-bottom:3px;
+  }
+  .commit-org{
+    font-size:13.5px; color:var(--stone);
+    margin-bottom:14px;
+  }
+  .commit-org .sep{margin:0 6px; opacity:0.5;}
+  .commit-body{
+    list-style:none;
+  }
+  .commit-body li{
+    font-size:14.5px;
+    color:var(--ink);
+    opacity:0.82;
+    padding-left:18px;
+    position:relative;
+    margin-bottom:7px;
+  }
+  .commit-body li::before{
+    content:'+';
+    position:absolute; left:0; top:0;
+    color:var(--green);
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+  }
+  @media (max-width:700px){ .proj-grid{grid-template-columns:1fr;} }
+  .proj-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display:flex; flex-direction:column;
+    height:100%;
+  }
+  .proj-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 14px 28px rgba(11,15,14,0.08);
+    border-color:rgba(61,122,92,0.35);
+  }
+  .proj-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap:10px; margin-bottom:10px;
+  }
+  .proj-title{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:500;
+  }
+  .proj-link-icon{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--stone);
+    border:1px solid var(--line);
+    border-radius:50%;
+    width:26px; height:26px;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    transition:all 0.2s ease;
+  }
+  .proj-card:hover .proj-link-icon{
+    background:var(--green); color:var(--white); border-color:var(--green);
+  }
+  .proj-desc{
+    font-size:13.5px;
+    color:var(--stone);
+    margin-bottom:16px;
+    flex-grow:1;
+  }
+  .proj-tags{
+    display:flex; gap:6px; flex-wrap:wrap;
+  }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--green-dim);
+    background:rgba(61,122,92,0.08);
+    padding:3px 8px;
+    border-radius:3px;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:700px){ .skills-grid{grid-template-columns:1fr;} }
+  .skill-cat-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--stone);
+    letter-spacing:0.06em;
+    margin-bottom:16px;
+    display:block;
+  }
+
+  /* ---------- CERTS ---------- */
+  .cert-list{
+    display:flex; flex-direction:column;
+  }
+  .cert-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    gap:14px;
+  }
+  .cert-row:first-child{padding-top:0;}
+  .cert-row:last-child{border-bottom:none;}
+  .cert-name{font-size:15px; font-weight:500;}
+  .cert-org{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--stone);
+    text-align:right; white-space:nowrap;
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact{
+    text-align:center;
+    border-bottom:none;
+  }
+  .contact h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:clamp(30px,4.5vw,44px);
+    max-width:600px;
+    margin:0 auto 20px;
+  }
+  .contact p{
+    color:var(--stone);
+    font-size:15.5px;
+    margin-bottom:34px;
+  }
+  .contact .hero-cta{justify-content:center;}
+
+  footer{
+    padding:32px 0;
+    text-align:center;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--stone);
+  }
+
+  /* fade-in on scroll */
+  .reveal{
+    opacity:0; transform:translateY(14px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-id">kaushik<span>.dhawade</span></div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow"><span class="dot"></span>OPEN TO INTERNSHIPS &amp; AI/ML ROLES</div>
+    <h1>Kaushik Prashant<br><em>Dhawade.</em></h1>
+    <div class="terminal-line"><span class="prompt">~$</span> whoami<br>&gt; CS Engineering student building AI/ML &amp; full-stack things<span class="caret"></span></div>
+    <p class="hero-sub">Computer Engineering student pursuing a B.Tech in Computer Science, with hands-on experience across AI, Machine Learning, data analysis, and full-stack development through four internships and counting.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-solid">View Projects ↓</a>
+      <a href="mailto:kaushikdhawade@gmail.com" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="meta-row">
+      <a href="tel:7517248319">7517248319</a>
+      <a href="mailto:kaushikdhawade@gmail.com">kaushikdhawade@gmail.com</a>
+      <span>Nagpur, India</span>
+      <a href="https://github.com/kaushikdhawade-sys" target="_blank" rel="noopener">github.com/kaushikdhawade-sys</a>
+      <a href="https://www.linkedin.com/in/kaushik-dhawade-a09151253" target="_blank" rel="noopener">linkedin</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a Computer Engineering student pursuing my B.Tech in Computer Science Engineering, with hands-on experience in Artificial Intelligence, Machine Learning, Data Analysis, and Full-Stack Development gained across four internships.</p>
+        <p>I work comfortably across Python, Java, SQL, and JavaScript — and I'm especially drawn to Natural Language Processing and predictive modeling, where I get to turn messy data into something a model can actually learn from.</p>
+        <p>Outside of formal coursework, I build end-to-end: sentiment classifiers, churn prediction models, e-commerce apps, task managers — shipping the full stack rather than just the notebook.</p>
+        <div class="stack-list">
+          <span class="pill">Python</span>
+          <span class="pill">Java</span>
+          <span class="pill">C++</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">SQL</span>
+          <span class="pill">Machine Learning</span>
+          <span class="pill">NLP</span>
+          <span class="pill">DSA</span>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-item">
+          <div class="edu-top">
+            <span class="edu-deg">B.Tech, Computer Science Engineering</span>
+            <span class="edu-yr">2024–28</span>
+          </div>
+          <div class="edu-school">Nagpur Institute Of Technology (NIT), Nagpur</div>
+          <div class="edu-score">CGPA 7.8 / 10 · Pursuing</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-top">
+            <span class="edu-deg">12th Standard</span>
+            <span class="edu-yr">2023–24</span>
+          </div>
+          <div class="edu-school">Prerna Junior College, Nagpur</div>
+          <div class="edu-score">58%</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-top">
+            <span class="edu-deg">10th Standard</span>
+            <span class="edu-yr">2021–22</span>
+          </div>
+          <div class="edu-school">Tejswini Vidya Mandir, Nagpur</div>
+          <div class="edu-score">83%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">02</span>
+      <h2>Experience Log</h2>
+    </div>
+    <div class="log">
+
+      <div class="commit reveal">
+        <span class="commit-hash">2026 · full-stack-development-intern</span>
+        <div class="commit-msg">Full Stack Development Intern</div>
+        <div class="commit-org">Thiranex</div>
+        <ul class="commit-body">
+          <li>Developed responsive web applications using HTML, CSS, and JavaScript.</li>
+          <li>Implemented frontend and backend functionality for web-based solutions.</li>
+          <li>Improved user experience through responsive design practices.</li>
+        </ul>
+      </div>
+
+      <div class="commit reveal">
+        <span class="commit-hash">2026 · ai-intern</span>
+        <div class="commit-msg">Artificial Intelligence Intern</div>
+        <div class="commit-org">Codec Technologies India</div>
+        <ul class="commit-body">
+          <li>Built machine learning models using Python and Scikit-Learn.</li>
+          <li>Applied data preprocessing, feature engineering, and model evaluation techniques.</li>
+          <li>Contributed to AI projects focused on predictive analytics.</li>
+        </ul>
+      </div>
+
+      <div class="commit reveal">
+        <span class="commit-hash">2025–26 · data-analyst-intern</span>
+        <div class="commit-msg">Data Analyst Intern</div>
+        <div class="commit-org">Internship Studio</div>
+        <ul class="commit-body">
+          <li>Performed data analysis and visualization to derive actionable insights.</li>
+          <li>Worked with datasets to support data-driven decision-making.</li>
+          <li>Improved analytical and reporting skills through practical projects.</li>
+        </ul>
+      </div>
+
+      <div class="commit reveal">
+        <span class="commit-hash">2025 · ai-intern</span>
+        <div class="commit-msg">Artificial Intelligence Intern</div>
+        <div class="commit-org">My Job Grow</div>
+        <ul class="commit-body">
+          <li>Developed AI-driven solutions using Python and Machine Learning concepts.</li>
+          <li>Worked on data preprocessing, model development, and problem-solving tasks.</li>
+          <li>Enhanced understanding of real-world AI applications and workflows.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">03</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="proj-grid">
+
+      <a href="https://github.com/kaushikdhawade-sys/Project-1-Sentiment-Analysis-on-Twitter-Data-NLP-" target="_blank" rel="noopener" class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-title">Twitter Sentiment Analysis</span>
+          <span class="proj-link-icon">↗</span>
+        </div>
+        <p class="proj-desc">A sentiment classifier that sorts tweets into positive, negative, or neutral using text preprocessing and TF-IDF feature extraction.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">NLP</span>
+          <span class="tag">TF-IDF</span>
+          <span class="tag">Logistic Regression</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/kaushikdhawade-sys/Project-2-Customer-Churn-Prediction" target="_blank" rel="noopener" class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-title">Customer Churn Prediction</span>
+          <span class="proj-link-icon">↗</span>
+        </div>
+        <p class="proj-desc">A predictive model that flags customers at risk of churning, built on cleaned and feature-selected data.</p>
+        <div class="proj-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Classification</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/kaushikdhawade-sys/e-commerce-web-app.git" target="_blank" rel="noopener" class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-title">E-Commerce Web Application</span>
+          <span class="proj-link-icon">↗</span>
+        </div>
+        <p class="proj-desc">A responsive e-commerce site with a product catalog, shopping cart, and dynamic pricing across devices.</p>
+        <div class="proj-tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+        </div>
+      </a>
+
+      <a href="https://github.com/kaushikdhawade-sys/task-management-app.git" target="_blank" rel="noopener" class="proj-card reveal">
+        <div class="proj-top">
+          <span class="proj-title">Task Management Application</span>
+          <span class="proj-link-icon">↗</span>
+        </div>
+        <p class="proj-desc">A task system with creation, deletion, and real-time tracking, designed around a clean, usable interface.</p>
+        <div class="proj-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Web App</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="reveal">
+        <span class="skill-cat-label">// technical</span>
+        <div class="stack-list">
+          <span class="pill">C++</span>
+          <span class="pill">Java</span>
+          <span class="pill">Python</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">SQL</span>
+          <span class="pill">DSA</span>
+          <span class="pill">OOP</span>
+          <span class="pill">Git</span>
+          <span class="pill">GitHub</span>
+          <span class="pill">VS Code</span>
+          <span class="pill">Machine Learning</span>
+          <span class="pill">Artificial Intelligence</span>
+          <span class="pill">NLP</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="skill-cat-label">// soft skills</span>
+        <div class="stack-list">
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Analytical Thinking</span>
+          <span class="pill">Communication</span>
+          <span class="pill">Teamwork</span>
+          <span class="pill">Time Management</span>
+          <span class="pill">Adaptability</span>
+          <span class="pill">Quick Learner</span>
+          <span class="pill">Attention to Detail</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-tag">05</span>
+      <h2>Certifications</h2>
+    </div>
+    <div class="cert-list reveal">
+      <div class="cert-row">
+        <span class="cert-name">AI in Healthcare</span>
+        <span class="cert-org">Microsoft &amp; Skill India</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Artificial Intelligence Internship</span>
+        <span class="cert-org">Codec Technologies India</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Artificial Intelligence Internship</span>
+        <span class="cert-org">Thiranex</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Java (Basic)</span>
+        <span class="cert-org">HackerRank</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Data Structures &amp; Algorithms using C++</span>
+        <span class="cert-org">—</span>
+      </div>
+      <div class="cert-row">
+        <span class="cert-name">Software Test Engineer Program</span>
+        <span class="cert-org">Skill India</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's build something worth shipping.</h2>
+    <p>Open to internships and entry-level roles in AI/ML, data, and full-stack development.</p>
+    <div class="hero-cta">
+      <a href="mailto:kaushikdhawade@gmail.com" class="btn btn-solid">kaushikdhawade@gmail.com</a>
+      <a href="https://www.linkedin.com/in/kaushik-dhawade-a09151253" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+      <a href="https://github.com/kaushikdhawade-sys" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by Kaushik Prashant Dhawade · Nagpur, India
+</footer>
+
+<script>
+  // scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  els.forEach(el=>obs.observe(el));
+</script>
+
+</body>
+</html>
